@@ -1,0 +1,13 @@
+Ouro runtime fix
+
+This full project archive includes the runtime corrections:
+- Celestial Navigation explicitly imports Ouro, so the Ouro symbol/title references resolve.
+- Ouro resolves its Quotes object lazily to avoid an early circular initialization while Celestial Navigation is loaded.
+
+The fix is already applied in the source files. No patch overlay is needed.
+
+To run the project on Windows from this folder:
+1. npm run serve
+2. Open http://localhost:8080
+
+Dependencies do not need to be reinstalled when replacing an existing project whose npm ci completed successfully.
