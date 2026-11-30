@@ -310,7 +310,8 @@ window.GLYPH_TYPES = [
   "effarig",
   "reality",
   "cursed",
-  "companion"
+  "companion",
+  "loop"
 ];
 
 window.BASIC_GLYPH_TYPES = [
