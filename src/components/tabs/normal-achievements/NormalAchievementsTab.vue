@@ -2,12 +2,14 @@
 import NormalAchievementRow from "./NormalAchievementRow";
 import PrimaryToggleButton from "@/components/PrimaryToggleButton";
 import SwapAchievementImagesButton from "./SwapAchievementImagesButton";
+import LoopAchievement from "./LoopAchievement";
 
 export default {
   name: "NormalAchievementsTab",
   components: {
     SwapAchievementImagesButton,
     NormalAchievementRow,
+    LoopAchievement,
     PrimaryToggleButton
   },
   data() {
@@ -26,7 +28,8 @@ export default {
       achMultToBH: false,
       achMultToTP: false,
       achMultToTT: false,
-      renderedRowIndices: []
+      renderedRowIndices: [],
+      loopCount: 0
     };
   },
   computed: {
@@ -71,6 +74,7 @@ export default {
   methods: {
     update() {
       const gameSpeedupFactor = getGameSpeedupFactor();
+      this.loopCount = Ouro.loops;
       this.achievementPower = Achievements.power;
       this.achTPEffect = RealityUpgrade(8).config.effect();
       this.achCountdown = Achievements.timeToNextAutoAchieve / gameSpeedupFactor;
@@ -181,6 +185,24 @@ export default {
         :row="row"
         :is-obscured="isObscured(i)"
       />
+    </div>
+    <div
+      v-if="loopCount > 0"
+      class="c-loop-achievements"
+    >
+      <div class="c-achievements-tab__header">
+        Loop Achievements
+      </div>
+      <div class="l-achievement-grid">
+        <div class="l-achievement-grid__row">
+          <LoopAchievement
+            v-for="number in 8"
+            :key="number"
+            :number="number"
+            class="l-achievement-grid__cell"
+          />
+        </div>
+      </div>
     </div>
   </div>
 </template>

@@ -32,8 +32,14 @@ export const NG = {
       if (prevRunIndices.length > 100) player.speedrun.previousRuns[prevRunIndices.min()] = undefined;
     }
 
-    // A completed run starts the next Loop. Only the suffix of Ouro's title changes.
-    const nextLoops = player.celestials.ouro.loops + 1;
+    // A completed run starts the next Loop. An equipped Loop Glyph grants one additional Loop.
+    const nextLoops = player.celestials.ouro.loops + 1 + (Ouro.isLoopGlyphEquipped ? 1 : 0);
+    if (nextLoops >= 3) {
+      player.celestials.ouro.savedEternities = Math.max(
+        player.celestials.ouro.savedEternities || 0,
+        Currency.eternities.value.toNumber()
+      );
+    }
     const previousTitleIndex = player.celestials.ouro.titleIndex;
     player.celestials.ouro.loops = nextLoops;
     player.celestials.ouro.previousTitleIndex = previousTitleIndex;
@@ -61,7 +67,6 @@ export const NG = {
     const backUpOptions = JSON.stringify(player.options);
     // This can't be JSONed as it contains sets
     const secretUnlocks = player.secretUnlocks;
-    const secretAchievements = JSON.stringify(player.secretAchievementBits);
     // We don't backup the whole player.reality.automator object because it contains "state",
     // which could lead to some edge cases where it starts when it shouldn't (ie before it's unlocked)
     // It's easier to do something like this to avoid it entirely.
@@ -75,6 +80,10 @@ export const NG = {
     const hasSpeedrun = player.speedrun.isUnlocked;
     const ouroState = JSON.stringify(player.celestials.ouro);
     const presets = JSON.stringify(player.timestudy.presets);
+    const autoAchieve = player.reality.autoAchieve;
+    const achTimer = player.reality.achTimer;
+    const autoEC = player.reality.autoEC;
+    const lastAutoEC = player.reality.lastAutoEC;
     const companions = JSON.stringify(Glyphs.allGlyphs.filter(g => g.type === "companion"));
     Modal.hideAll();
     Quote.clearAll();
@@ -84,7 +93,6 @@ export const NG = {
     // until they can auto-reality
     player.options.confirmations.glyphSelection = true;
     player.secretUnlocks = secretUnlocks;
-    player.secretAchievementBits = JSON.parse(secretAchievements);
     player.reality.automator.constants = JSON.parse(automatorConstants);
     player.reality.automator.constantSortOrder = JSON.parse(automatorConstantSort);
     player.reality.automator.scripts = JSON.parse(automatorScripts);
@@ -97,9 +105,39 @@ export const NG = {
     player.speedrun.isUnlocked = hasSpeedrun;
     player.celestials.ouro = JSON.parse(ouroState);
     player.timestudy.presets = JSON.parse(presets);
+
+    if (Ouro.hasLoopAchievement(2)) {
+      player.reality.automator.forceUnlock = true;
+      Achievement(142).unlock(true);
+    }
+    if (Ouro.hasLoopAchievement(4)) {
+      player.reality.autoAchieve = autoAchieve;
+      player.reality.achTimer = achTimer;
+    }
+    if (Ouro.hasLoopAchievement(7)) {
+      player.reality.autoEC = autoEC;
+      player.reality.lastAutoEC = lastAutoEC;
+    }
+    if (Ouro.hasLoopGlyph) {
+      Glyphs.addToInventory({
+        id: undefined,
+        idx: null,
+        type: "loop",
+        strength: 1,
+        level: 1,
+        rawLevel: 1,
+        effects: (1 << 28) | (1 << 29) | (1 << 30) | (1 << 31)
+      });
+    }
+
     JSON.parse(companions).forEach(g => {
       Glyphs.addToInventory(g);
     });
+    if (Ouro.hasLoopAchievement(8)) {
+      Tab.reality.show(true, Tab.reality.glyphs);
+    } else if (Ouro.hasLoopAchievement(3)) {
+      Tab.eternity.show(true, Tab.eternity.milestones);
+    }
     Themes.find(Theme.currentName()).set();
     Notations.all.find(n => n.name === player.options.notation).setAsCurrent();
     ADNotations.Settings.exponentCommas.min = 10 ** player.options.notationDigits.comma;

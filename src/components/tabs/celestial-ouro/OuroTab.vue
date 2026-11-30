@@ -10,7 +10,11 @@ export default {
     return {
       title: "Ouro, Celestial of Infinity",
       loops: 0,
-      multiplier: "×1"
+      multiplier: "×1",
+      loopMultiplier: 2,
+      canTalk: false,
+      loopGlyphUnlocked: false,
+      loopGlyphEquipped: false
     };
   },
   methods: {
@@ -18,6 +22,17 @@ export default {
       this.title = Ouro.title;
       this.loops = Ouro.loops;
       this.multiplier = formatX(Ouro.multiplier);
+      this.loopMultiplier = Ouro.isLoopGlyphEquipped ? 3 : 2;
+      this.loopGlyphUnlocked = Ouro.hasLoopGlyph;
+      this.loopGlyphEquipped = Ouro.isLoopGlyphEquipped;
+      this.canTalk = Quotes.ouro.all.some(quote =>
+        quote !== Quotes.ouro.initial && !quote.isUnlocked && quote.requirement);
+    },
+    talkToOuro() {
+      const nextQuote = Quotes.ouro.all.find(quote =>
+        quote !== Quotes.ouro.initial && !quote.isUnlocked && quote.requirement);
+      if (nextQuote) nextQuote.show();
+      this.update();
     }
   }
 };
@@ -35,8 +50,23 @@ export default {
         Global multiplier: {{ multiplier }}
       </div>
       <p>
-        Each Loop increases this multiplier by ×2. It applies to the following:
+        Each Loop increases this multiplier by ×{{ loopMultiplier }}.
       </p>
+      <button
+        v-if="canTalk"
+        class="c-ouro-talk-button"
+        @click="talkToOuro"
+      >
+        Talk to Ouro
+      </button>
+      <div
+        v-if="loopGlyphUnlocked"
+        class="c-ouro-glyph-info"
+      >
+        Loop Glyph unlocked — Level 1.
+        <span v-if="loopGlyphEquipped">The Loop Glyph is equipped.</span>
+        <span v-else>Equip it in the Reality tab to activate its effects.</span>
+      </div>
       <div class="c-ouro-effects">
         <div>Antimatter Dimensions</div>
         <div>Base Tickspeed Power</div>
@@ -83,6 +113,29 @@ export default {
 .c-ouro-panel__stat {
   margin: 0.8rem 0;
   font-size: 2rem;
+}
+
+.c-ouro-talk-button {
+  margin: 0.8rem 0 1.2rem;
+  padding: 0.6rem 1.2rem;
+  border: var(--var-border-width, 0.2rem) solid var(--color-ouro--base);
+  border-radius: var(--var-border-radius, 0.5rem);
+  color: var(--color-text);
+  background: var(--color-base);
+  font-family: Typewriter;
+  cursor: pointer;
+}
+
+.c-ouro-talk-button:hover {
+  color: var(--color-text-inverted);
+  background: var(--color-ouro--base);
+}
+
+.c-ouro-glyph-info {
+  margin: 0.8rem 0 1.2rem;
+  padding: 0.8rem;
+  border: 0.1rem solid var(--color-ouro--base);
+  border-radius: var(--var-border-radius, 0.5rem);
 }
 
 .c-ouro-effects {

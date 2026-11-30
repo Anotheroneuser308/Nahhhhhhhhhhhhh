@@ -123,7 +123,7 @@ export function countValuesFromBitmask(bitmask) {
   let bits = bitmask;
   while (bits !== 0) {
     numEffects += bits & 1;
-    bits >>= 1;
+    bits >>>= 1;
   }
   return numEffects;
 }

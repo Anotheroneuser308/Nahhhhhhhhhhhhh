@@ -51,7 +51,10 @@ export default {
       if (line === undefined) return;
 
       // Prevent tickers from repeating if they aren't unlocked or were seen recently
-      const canShow = news => (news.unlocked ?? true) && !this.recentTickers.includes(news.id);
+      const canShow = news => {
+        const isUnlocked = typeof news.unlocked === "function" ? news.unlocked() : (news.unlocked ?? true);
+        return isUnlocked && !this.recentTickers.includes(news.id);
+      };
 
       if (nextNewsMessageId && GameDatabase.news.find(message => message.id === nextNewsMessageId)) {
         this.currentNews = GameDatabase.news.find(message => message.id === nextNewsMessageId);

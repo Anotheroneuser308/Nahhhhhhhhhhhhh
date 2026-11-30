@@ -7319,5 +7319,45 @@ export const news = [
   {
     id: "ai997",
     get text() { return `The intergalactic antimatter trade has been severely disrupted, trading entire galaxies for the occasional paperclip. Cargo stands are no longer used. Oddly enough, the entire dimension has become a dumping ground for discarded plastic and other useless garbage. It's almost as if the rest of the multiverse isn't producing enough good  antiparticles to feed the growing population. Unfortunately, the situation is forcing the entire multiverse to scramble to find ways to meet the growing needs of the antimatter-eating  dev, who claims to have over ${format(Number.MAX_VALUE, 2)} specimens left to collect.`; }
+  },
+  {
+    id: "loop1",
+    unlocked: () => Ouro.loops >= 1,
+    text: "A new cycle has begun. A mysterious figure named Ouro claims that this is only the first Loop."
+  },
+  {
+    id: "loop2",
+    unlocked: () => Ouro.loops >= 2,
+    text: "The second Loop has begun. Reports say that some milestones survived the reset."
+  },
+  {
+    id: "loop3",
+    unlocked: () => Ouro.loops >= 3,
+    text: "Eternity Milestones have become strangely resistant to the Loop."
+  },
+  {
+    id: "loop4",
+    unlocked: () => Ouro.loops >= 4,
+    text: "Achievements are now being completed automatically, though the process takes real time."
+  },
+  {
+    id: "loop5",
+    unlocked: () => Ouro.loops >= 5,
+    text: "Infinity Points are leaking out of a reset that has not happened yet."
+  },
+  {
+    id: "loop6",
+    unlocked: () => Ouro.loops >= 6,
+    text: "A new source of Eternity Points has been detected. No Eternity was performed."
+  },
+  {
+    id: "loop7",
+    unlocked: () => Ouro.loops >= 7,
+    text: "Eternity Challenges are completing in the background. The researchers are understandably confused."
+  },
+  {
+    id: "loop8",
+    unlocked: () => Ouro.loops >= 8,
+    text: "A Glyph marked by Ouro has appeared. It contains four effects and refuses to grow beyond level 1."
   }
 ];

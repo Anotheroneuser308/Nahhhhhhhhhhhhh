@@ -135,6 +135,9 @@ export const Achievements = {
   },
 
   get period() {
+    if (Ouro.hasLoopAchievement(4)) {
+      return TimeSpan.fromMinutes(120 / (Ouro.isLoopGlyphEquipped ? 100 : 1)).totalMilliseconds;
+    }
     return GameCache.achievementPeriod.value;
   },
 
@@ -167,7 +170,10 @@ export const Achievements = {
   _power: new Lazy(() => {
     const unlockedRows = Achievements.allRows
       .countWhere(row => row.every(ach => ach.isUnlocked));
-    const basePower = Math.pow(1.25, unlockedRows) * Math.pow(1.03, Achievements.effectiveCount);
+    const rowPower = Ouro.hasLoopAchievement(1) ? 1.5 : 1.25;
+    const achievementPower = Ouro.hasLoopAchievement(1) ? 1.06 : 1.03;
+    const basePower = Math.pow(rowPower, unlockedRows) *
+      Math.pow(achievementPower, Achievements.effectiveCount);
     const exponent = getAdjustedGlyphEffect("effarigachievement") * Ra.unlocks.achievementPower.effectOrDefault(1);
     return Math.pow(basePower, exponent);
   }),

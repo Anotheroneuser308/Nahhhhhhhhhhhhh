@@ -10,7 +10,7 @@ export const orderedEffectList = ["powerpow", "infinitypow", "replicationpow", "
   "effarigforgotten", "effarigdimensions", "effarigantimatter",
   "cursedgalaxies", "cursedtickspeed", "curseddimensions", "cursedEP",
   "realityglyphlevel", "realitygalaxies", "realityrow1pow", "realityDTglyph",
-  "companiondescription", "companionEP"];
+  "companiondescription", "companionEP", "loopmult", "loopreset", "loopautoecl", "loopautoach"];
 
 export const generatedTypes = ["power", "infinity", "replication", "time", "dilation", "effarig"];
 
@@ -68,6 +68,7 @@ export const Glyphs = {
       if (PelleRifts.vacuum.milestones[0].canBeApplied) return 1;
       return 0;
     }
+    if (Ouro.hasLoopGlyph) return 1;
     return 3 + Effects.sum(RealityUpgrade(9), RealityUpgrade(24));
   },
   get protectedSlots() {

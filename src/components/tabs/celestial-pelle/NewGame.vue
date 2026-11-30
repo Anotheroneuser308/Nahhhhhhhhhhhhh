@@ -40,8 +40,8 @@ export default {
     :style="style"
   >
     <h2>
-      Start a new Loop. Your progress will be reset, but Automator Scripts, Study Presets, Secret Themes,
-      Secret Achievements, Options, Companion Glyphs, and Ouro's Loop bonus will be kept.
+      Start a new Loop. Your progress will be reset, but Loop Achievements, Automator Scripts, Study Presets, Secret Themes,
+      Options, Companion Glyphs, and Ouro's Loop bonus will be kept.
     </h2>
     <h3>You can use the button in the top-right to view the game as it is right now.</h3>
     <div class="c-new-game-button-container">

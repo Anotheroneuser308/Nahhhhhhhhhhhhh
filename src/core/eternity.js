@@ -250,7 +250,8 @@ export class EternityMilestoneState {
     if (Pelle.isDoomed && this.config.givenByPelle) {
       return this.config.givenByPelle();
     }
-    return Currency.eternities.gte(this.config.eternities);
+    return Currency.eternities.gte(this.config.eternities) ||
+      (Ouro.hasLoopAchievement(3) && Ouro.savedEternities >= this.config.eternities);
   }
 }
 export const EternityMilestone = mapGameDataToObject(

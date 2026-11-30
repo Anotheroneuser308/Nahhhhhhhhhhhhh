@@ -186,4 +186,11 @@ export function preProductionGenerateIP(diff) {
   }
   Currency.infinityPoints.add(BreakInfinityUpgrade.ipGen.effectOrDefault(DC.D0).times(diff / 60000)
     .times(Ouro.multiplier));
+
+  if (Ouro.hasLoopAchievement(5)) {
+    Currency.infinityPoints.add(gainedInfinityPoints().times(0.01 * diff / 1000));
+  }
+  if (Ouro.hasLoopAchievement(6)) {
+    Currency.eternityPoints.add(gainedEternityPoints().times(0.01 * diff / 1000));
+  }
 }

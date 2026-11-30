@@ -361,6 +361,9 @@ export const EternityChallenges = {
     },
 
     get interval() {
+      if (Ouro.hasLoopAchievement(7)) {
+        return TimeSpan.fromMinutes(120 / (Ouro.isLoopGlyphEquipped ? 100 : 1)).totalMilliseconds;
+      }
       if (!Perk.autocompleteEC1.canBeApplied) return Infinity;
       let minutes = Effects.min(
         Number.MAX_VALUE,

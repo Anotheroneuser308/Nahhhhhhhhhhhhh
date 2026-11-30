@@ -176,7 +176,7 @@ export const tabs = [
     name: "Automation",
     id: 4,
     hideAt: 2.1,
-    condition: () => player.records.totalAntimatter.gte(1e40),
+    condition: () => player.records.totalAntimatter.gte(1e40) || Ouro.hasLoopAchievement(2),
     hidable: true,
     subtabs: [
       {
@@ -192,7 +192,7 @@ export const tabs = [
         name: "Automator",
         symbol: "<i class='fas fa-code'></i>",
         component: "AutomatorTab",
-        condition: () => PlayerProgress.realityUnlocked(),
+        condition: () => PlayerProgress.realityUnlocked() || Ouro.hasLoopAchievement(2),
         id: 1,
         hidable: true,
       },
@@ -295,7 +295,8 @@ export const tabs = [
     UIClass: "o-tab-btn--eternity",
     condition: () =>
       PlayerProgress.realityUnlocked() ||
-      PlayerProgress.eternityUnlocked(),
+      PlayerProgress.eternityUnlocked() ||
+      Ouro.hasLoopAchievement(3),
     before: "EternityPointsHeader",
     id: 7,
     hidable: true,
@@ -340,7 +341,7 @@ export const tabs = [
     name: "Reality",
     hideAt: 2.3,
     UIClass: "o-tab-btn--reality",
-    condition: () => PlayerProgress.realityUnlocked() || TimeStudy.reality.isBought,
+    condition: () => PlayerProgress.realityUnlocked() || TimeStudy.reality.isBought || Ouro.hasLoopAchievement(8),
     id: 8,
     hidable: true,
     subtabs: [
@@ -402,7 +403,7 @@ export const tabs = [
     name: "Celestials",
     hideAt: 2.4,
     UIClass: "o-tab-btn--celestial",
-    condition: () => Teresa.isUnlocked || Ouro.isUnlocked,
+    condition: () => Teresa.isUnlocked,
     id: 9,
     hidable: true,
     subtabs: [
@@ -476,15 +477,6 @@ export const tabs = [
         id: 7,
         hidable: true,
       },
-      {
-        key: "ouro",
-        name: "Ouro",
-        symbol: "<i class='fas fa-sync-alt'></i>",
-        component: "OuroTab",
-        condition: () => Ouro.isUnlocked,
-        id: 8,
-        hidable: true,
-      }
     ]
   },
   {
@@ -503,6 +495,26 @@ export const tabs = [
         component: "ShopTab",
         id: 0,
         hidable: true
+      }
+    ]
+  },
+  {
+    key: "loop",
+    name: "Loop",
+    hideAt: 2.4,
+    UIClass: "o-tab-btn--celestial",
+    condition: () => Ouro.isUnlocked,
+    id: 11,
+    hidable: true,
+    subtabs: [
+      {
+        key: "ouro",
+        name: "Ouro",
+        symbol: "<i class='fas fa-sync-alt'></i>",
+        component: "OuroTab",
+        condition: () => Ouro.isUnlocked,
+        id: 0,
+        hidable: true,
       }
     ]
   }

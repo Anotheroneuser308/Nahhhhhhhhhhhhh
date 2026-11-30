@@ -760,6 +760,7 @@ window.player = {
     },
     ouro: {
       loops: 0,
+      savedEternities: 0,
       quoteBits: 0,
       titleIndex: 0,
       previousTitleIndex: 0,

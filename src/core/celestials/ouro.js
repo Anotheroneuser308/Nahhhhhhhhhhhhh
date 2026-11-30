@@ -12,8 +12,24 @@ export const Ouro = {
     return player.celestials.ouro.loops;
   },
 
+  hasLoopAchievement(number) {
+    return this.loops >= number;
+  },
+
+  get hasLoopGlyph() {
+    return this.hasLoopAchievement(8);
+  },
+
+  get isLoopGlyphEquipped() {
+    return player.reality.glyphs.active.some(glyph => glyph?.type === "loop");
+  },
+
+  get savedEternities() {
+    return player.celestials.ouro.savedEternities || 0;
+  },
+
   get multiplier() {
-    return new Decimal(2).pow(this.loops);
+    return new Decimal(this.isLoopGlyphEquipped ? 3 : 2).pow(this.loops);
   },
 
   get multiplierNumber() {

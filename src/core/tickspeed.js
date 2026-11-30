@@ -20,8 +20,8 @@ export function effectiveBaseGalaxies() {
 }
 
 export function getTickSpeedMultiplier() {
-  if (InfinityChallenge(3).isRunning) return DC.D1;
-  if (Ra.isRunning) return DC.C1D1_1245;
+  if (InfinityChallenge(3).isRunning) return DC.D1.div(Ouro.multiplier);
+  if (Ra.isRunning) return DC.C1D1_1245.div(Ouro.multiplier);
   let galaxies = effectiveBaseGalaxies();
   const effects = Effects.product(
     InfinityUpgrade.galaxyBoost,
@@ -50,7 +50,7 @@ export function getTickSpeedMultiplier() {
     if (Pelle.isDoomed) galaxies *= 0.5;
 
     galaxies *= Pelle.specialGlyphEffect.power;
-    return DC.D0_01.clampMin(baseMultiplier - (galaxies * perGalaxy));
+    return DC.D0_01.clampMin(baseMultiplier - (galaxies * perGalaxy)).div(Ouro.multiplier);
   }
   let baseMultiplier = 0.8;
   if (NormalChallenge(5).isRunning) baseMultiplier = 0.83;
@@ -63,7 +63,7 @@ export function getTickSpeedMultiplier() {
 
   galaxies *= Pelle.specialGlyphEffect.power;
   const perGalaxy = DC.D0_965;
-  return perGalaxy.pow(galaxies - 2).times(baseMultiplier);
+  return perGalaxy.pow(galaxies - 2).times(baseMultiplier).div(Ouro.multiplier);
 }
 
 export function buyTickSpeed() {
@@ -145,7 +145,7 @@ export const Tickspeed = {
       ? Effarig.tickspeed
       : this.baseValue.powEffectOf(DilationUpgrade.tickspeedPower);
     const current = player.dilation.active || PelleStrikes.dilation.hasStrike ? dilatedValueOf(tickspeed) : tickspeed;
-    return current.dividedBy(Ouro.multiplier);
+    return current;
   },
 
   get cost() {

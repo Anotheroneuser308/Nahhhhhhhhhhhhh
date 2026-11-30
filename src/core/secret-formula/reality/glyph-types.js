@@ -77,6 +77,15 @@ export const glyphTypes = {
     isUnlocked: () => false,
     canCustomize: () => false,
   },
+  loop: {
+    id: "loop",
+    symbol: "<i class='fas fa-sync-alt'></i>",
+    color: "#a56de2",
+    fixedSymbolColor: true,
+    isUnlocked: () => Ouro.hasLoopGlyph,
+    canCustomize: () => false,
+    hasRarity: false,
+  },
 };
 
 export const cosmeticGlyphs = {

@@ -12,6 +12,7 @@ export default {
       scroll: 0,
       audio: null,
       isMuted: false,
+      canSkip: false,
     };
   },
   computed: {
@@ -29,6 +30,14 @@ export default {
     },
     muteIconClass() {
       return this.isMuted ? "fa-volume-xmark" : "fa-volume-high";
+    },
+    skipStyle() {
+      return {
+        position: "fixed",
+        top: "calc(1rem - 100vh)",
+        right: "1rem",
+        display: this.canSkip ? "block" : "none"
+      };
     },
     celestialDisplays() {
       return {
@@ -62,9 +71,19 @@ export default {
     player.options.updateRate = oldRate;
   },
   methods: {
+    skipCredits() {
+      if (!this.canSkip) return;
+      GameEnd.additionalEnd = END_STATE_MARKERS.CREDITS_END + 0.1;
+      if (this.audio) {
+        this.audio.pause();
+        this.audio.volume = 0;
+      }
+    },
     update() {
       const height = (this.$refs.creditsDisplay?.offsetHeight || 0) + innerHeight;
       this.rolling = GameEnd.endState > END_STATE_MARKERS.CREDITS_START;
+      this.canSkip = this.rolling && GameEnd.endState < END_STATE_MARKERS.SHOW_NEW_GAME &&
+        !GameEnd.removeAdditionalEnd;
       this.scroll = (
         Math.clampMax(GameEnd.endState, END_STATE_MARKERS.CREDITS_END) - END_STATE_MARKERS.CREDITS_START
       ) / (END_STATE_MARKERS.SONG_END - END_STATE_MARKERS.CREDITS_START) * height;
@@ -81,6 +100,13 @@ export default {
     class="c-credits-container"
     :style="creditStyles"
   >
+    <button
+      class="c-skip-button"
+      :style="skipStyle"
+      @click="skipCredits"
+    >
+      SKIP
+    </button>
     <i
       class="c-mute-button fa-solid"
       :class="muteIconClass"
@@ -197,6 +223,26 @@ perfectly the same. */
   50% { transform: translateX(-50%) rotate3d(0, 1, 0, 180deg) scaleY(1); }
   75% { transform: translateX(-50%) rotate3d(0, 1, 0, 270deg) scaleY(1.3); }
   100% { transform: translateX(-50%) rotate3d(0, 1, 0, 360deg) scaleY(1); }
+}
+
+.c-skip-button {
+  position: fixed;
+  z-index: 10;
+  padding: 0.6rem 1.2rem;
+  border: var(--var-border-width, 0.2rem) solid var(--color-text);
+  border-radius: var(--var-border-radius, 0.5rem);
+  color: var(--color-text);
+  background: var(--color-base);
+  font-family: Typewriter;
+  font-size: 1.6rem;
+  font-weight: bold;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.c-skip-button:hover {
+  color: var(--color-text-inverted);
+  background: var(--color-text);
 }
 
 .c-mute-button {

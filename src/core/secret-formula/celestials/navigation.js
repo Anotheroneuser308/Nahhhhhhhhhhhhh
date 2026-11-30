@@ -1,5 +1,4 @@
 import { DC } from "../../constants";
-import { Ouro } from "../../celestials/ouro";
 import wordShift from "../../word-shift";
 
 export function emphasizeEnd(fraction) {
@@ -1990,38 +1989,5 @@ export const celestialNavigation = {
         noBG: true,
       };
     }()),
-  },
-  ouro: {
-    visible: () => Ouro.isUnlocked,
-    complete: () => (Ouro.isUnlocked ? 1 : 0),
-    node: {
-      clickAction: () => Tab.celestials.ouro.show(true),
-      incompleteClass: "c-celestial-nav__test-incomplete",
-      symbol: Ouro.symbol,
-      fill: "#858585",
-      position: Positions.ouro,
-      ring: {
-        rMajor: 26,
-      },
-      alwaysShowLegend: true,
-      legend: {
-        text: () => [
-          Ouro.title,
-          `${formatInt(Ouro.loops)} Loops`,
-          `${formatX(Ouro.multiplier)} global multiplier`
-        ],
-        angle: 45,
-        diagonal: 40,
-        horizontal: 16,
-      },
-    },
-    connector: {
-      pathStart: 0,
-      pathEnd: 1,
-      path: new LinearPath(Positions.pelleUnlock, Positions.ouro),
-      fill: "#858585",
-      completeWidth: 6,
-      incompleteWidth: 4,
-    },
   },
 };
