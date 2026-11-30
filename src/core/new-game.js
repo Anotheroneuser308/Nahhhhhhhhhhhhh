@@ -104,6 +104,7 @@ export const NG = {
     player.speedrun.previousRuns = JSON.parse(speedrunRecords);
     player.speedrun.isUnlocked = hasSpeedrun;
     player.celestials.ouro = JSON.parse(ouroState);
+    Achievements._power.invalidate();
     player.timestudy.presets = JSON.parse(presets);
 
     if (Ouro.hasLoopAchievement(2)) {

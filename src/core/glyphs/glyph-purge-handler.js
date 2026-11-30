@@ -26,6 +26,8 @@ export const GlyphSacrificeHandler = {
       case "cursed":
         Glyphs.removeFromInventory(glyph);
         return true;
+      case "loop":
+        return true;
     }
     return false;
   },
