@@ -20,8 +20,8 @@ export function effectiveBaseGalaxies() {
 }
 
 export function getTickSpeedMultiplier() {
-  if (InfinityChallenge(3).isRunning) return DC.D1.div(Ouro.multiplier);
-  if (Ra.isRunning) return DC.C1D1_1245.div(Ouro.multiplier);
+  if (InfinityChallenge(3).isRunning) return DC.D1;
+  if (Ra.isRunning) return DC.C1D1_1245;
   let galaxies = effectiveBaseGalaxies();
   const effects = Effects.product(
     InfinityUpgrade.galaxyBoost,
@@ -36,21 +36,23 @@ export function getTickSpeedMultiplier() {
     PelleRifts.decay.milestones[1]
   );
   if (galaxies < 3) {
-    // Magic numbers are to retain balancing from before while displaying
-    // them now as positive multipliers rather than negative percentages
-    let baseMultiplier = 1 / 1.1245;
-    if (player.galaxies === 1) baseMultiplier = 1 / 1.11888888;
-    if (player.galaxies === 2) baseMultiplier = 1 / 1.11267177;
+    // Ouro strengthens only the bonus above 1 in the base tickspeed factor.
+    // Galaxy scaling and other tickspeed effects remain unchanged.
+    let baseFactor = 1.1245;
+    if (player.galaxies === 1) baseFactor = 1.11888888;
+    if (player.galaxies === 2) baseFactor = 1.11267177;
     if (NormalChallenge(5).isRunning) {
-      baseMultiplier = 1 / 1.08;
-      if (player.galaxies === 1) baseMultiplier = 1 / 1.07632;
-      if (player.galaxies === 2) baseMultiplier = 1 / 1.072;
+      baseFactor = 1.08;
+      if (player.galaxies === 1) baseFactor = 1.07632;
+      if (player.galaxies === 2) baseFactor = 1.072;
     }
+    baseFactor = 1 + (baseFactor - 1) * Ouro.multiplier;
+    const baseMultiplier = 1 / baseFactor;
     const perGalaxy = 0.02 * effects;
     if (Pelle.isDoomed) galaxies *= 0.5;
 
     galaxies *= Pelle.specialGlyphEffect.power;
-    return DC.D0_01.clampMin(baseMultiplier - (galaxies * perGalaxy)).div(Ouro.multiplier);
+    return DC.D0_01.clampMin(baseMultiplier - (galaxies * perGalaxy));
   }
   let baseMultiplier = 0.8;
   if (NormalChallenge(5).isRunning) baseMultiplier = 0.83;
@@ -63,7 +65,7 @@ export function getTickSpeedMultiplier() {
 
   galaxies *= Pelle.specialGlyphEffect.power;
   const perGalaxy = DC.D0_965;
-  return perGalaxy.pow(galaxies - 2).times(baseMultiplier).div(Ouro.multiplier);
+  return perGalaxy.pow(galaxies - 2).times(baseMultiplier);
 }
 
 export function buyTickSpeed() {
